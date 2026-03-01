@@ -8,7 +8,7 @@ Each task builds on previous work, with property-based tests integrated close to
 
 ## Tasks
 
-- [ ] 1. Set up project structure and core dependencies
+- [x] 1. Set up project structure and core dependencies
   - Create Python project structure with src/, tests/, and config/ directories
   - Set up virtual environment and requirements.txt with core dependencies (pytest, hypothesis, python-dotenv)
   - Configure pytest and hypothesis for property-based testing
@@ -37,7 +37,7 @@ Each task builds on previous work, with property-based tests integrated close to
     - _Requirements: 5.3, 5.4_
 
 - [ ] 3. Implement Confidence Scoring Module
-  - [ ] 3.1 Create ConfidenceScoringModule class
+  - [x] 3.1 Create ConfidenceScoringModule class
     - Implement score_output() to calculate confidence scores based on task type
     - Implement detect_hallucinations() to compare generated text with source
     - Implement assess_scope() to determine if scenario is in training scope
@@ -56,7 +56,7 @@ Each task builds on previous work, with property-based tests integrated close to
     - **Validates: Requirements 6.4**
 
 - [ ] 4. Implement Clinical Note Summarizer
-  - [ ] 4.1 Create ClinicalNoteSummarizer class with LLM integration
+  - [x] 4.1 Create ClinicalNoteSummarizer class with LLM integration
     - Implement summarize() method with prompt engineering for clinical summarization
     - Integrate with LLM API (OpenAI/Anthropic) with error handling and retries
     - Implement validate_completeness() to check critical information preservation
@@ -84,7 +84,7 @@ Each task builds on previous work, with property-based tests integrated close to
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 6. Implement Medical Terminology Processor
-  - [ ] 6.1 Create MedicalTerminologyProcessor class
+  - [x] 6.1 Create MedicalTerminologyProcessor class
     - Implement extract_terms() using NLP techniques (spaCy or similar) to identify medical terms
     - Implement standardize_term() to map terms to ICD-10, SNOMED CT, LOINC codes
     - Integrate with medical terminology databases or APIs
@@ -141,7 +141,7 @@ Each task builds on previous work, with property-based tests integrated close to
     - _Requirements: 3.1, 3.2, 3.3_
 
 - [ ] 8. Implement Patient Education Generator
-  - [ ] 8.1 Create PatientEducationGenerator class
+  - [x] 8.1 Create PatientEducationGenerator class
     - Implement generate_material() with LLM prompts for plain language generation
     - Implement assess_readability() using Flesch-Kincaid or SMOG readability metrics
     - Implement translate_terminology() to convert medical terms to plain language
@@ -220,7 +220,7 @@ Each task builds on previous work, with property-based tests integrated close to
     - _Requirements: 10.3_
 
 - [ ] 12. Implement user interface and API layer
-  - [ ] 12.1 Create REST API or CLI interface
+  - [x] 12.1 Create REST API or CLI interface
     - Implement API endpoints or CLI commands for each major function
     - Add input format support (plain text, JSON, structured templates)
     - Implement request validation and sanitization

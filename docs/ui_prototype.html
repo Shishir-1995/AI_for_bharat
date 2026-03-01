@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinical Documentation Assistant - UI Prototype</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f3f4f6;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            background: #2563eb;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Warning Banner */
+        .warning-banner {
+            background: #fef3c7;
+            border: 2px solid #f59e0b;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .warning-banner .icon {
+            font-size: 24px;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Feature Cards Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .feature-card h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: #6b7280;
+            margin-bottom: 16px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-success {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #6b7280;
+            color: white;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 14px;
+            resize: vertical;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        /* Status Badges */
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .badge-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* Validation Result */
+        .validation-result {
+            padding: 24px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .validation-result.success {
+            background: #d1fae5;
+            border: 2px solid #10b981;
+        }
+
+        .validation-result.error {
+            background: #fee2e2;
+            border: 2px solid #ef4444;
+        }
+
+        .validation-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+
+        /* Results Display */
+        .result-section {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 16px;
+            margin: 16px 0;
+        }
+
+        .confidence-bar {
+            background: #e5e7eb;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 8px 0;
+        }
+
+        .confidence-fill {
+            background: #10b981;
+            height: 100%;
+            transition: width 0.3s;
+        }
+
+        .flagged-item {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 4px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            border-bottom: 2px solid #e5e7eb;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: #6b7280;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+        }
+
+        .tab.active {
+            color: #2563eb;
+            border-bottom-color: #2563eb;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+
+        /* Hide screens by default */
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <h1>🏥 Clinical Documentation Assistant</h1>
+        <div class="user-info">
+            <span>User: Dr. Smith</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Screen 1: Dashboard -->
+        <div id="dashboard" class="screen active">
+            <!-- Warning Banner -->
+            <div class="warning-banner">
+                <span class="icon">⚠️</span>
+                <div>
+                    <strong>IMPORTANT NOTICE:</strong> This system is designed ONLY for synthetic or de-identified clinical data. Do NOT use with real patient information.
+                </div>
+            </div>
+
+            <!-- Feature Cards -->
+            <div class="features-grid">
+                <div class="feature-card" onclick="showScreen('input')">
+                    <div class="feature-icon">📝</div>
+                    <h3>Summarize Clinical Notes</h3>
+                    <p>Generate concise summaries while preserving critical medical information</p>
+                    <button class="btn btn-primary">Start →</button>
+                </div>
+
+                <div class="feature-card" onclick="showScreen('input')">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Extract Terminology</h3>
+                    <p>Map medical terms to ICD-10 and SNOMED CT coding systems</p>
+                    <button class="btn btn-primary">Start →</button>
+                </div>
+
+                <div class="feature-card" onclick="showScreen('education')">
+                    <div class="feature-icon">📚</div>
+                    <h3>Patient Education</h3>
+                    <p>Create patient-friendly education materials in simple language</p>
+                    <button class="btn btn-primary">Start →</button>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Recent Activity</h2>
+                </div>
+                <div>
+                    <p>• Summary generated - 2 minutes ago</p>
+                    <p>• Terminology extracted - 15 minutes ago</p>
+                    <p>• Patient education created - 1 hour ago</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <span class="badge badge-success">✅ All systems operational</span>
+            </div>
+        </div>
+
+        <!-- Screen 2: Input -->
+        <div id="input" class="screen">
+            <button class="btn btn-secondary" onclick="showScreen('dashboard')" style="margin-bottom: 20px;">← Back to Dashboard</button>
+
+            <div class="card">
+                <h2 class="card-title">Process Clinical Note</h2>
+                
+                <div class="warning-banner">
+                    <span class="icon">⚠️</span>
+                    <div>Reminder: Use only synthetic or de-identified data</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Clinical Note Input</label>
+                    <textarea id="clinicalNote" rows="10" placeholder="Enter synthetic clinical note here...">Patient ID: SYNTH-12345
+
+Chief Complaint: Hypertension follow-up
+
+History: 58-year-old synthetic patient with history of essential hypertension presents for routine follow-up. Blood pressure has been well-controlled on current medication regimen.
+
+Medications:
+- Lisinopril 10mg daily
+- Hydrochlorothiazide 25mg daily
+
+Vital Signs:
+BP: 128/82 mmHg
+HR: 72 bpm
+
+Assessment: Hypertension, well-controlled
+Plan: Continue current medications, follow-up in 3 months</textarea>
+                    <small>0 / 5000 words</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Processing Options</label>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="optSummary" checked>
+                        <label for="optSummary">Generate Summary</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="optTerminology" checked>
+                        <label for="optTerminology">Extract Medical Terminology</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="optEducation">
+                        <label for="optEducation">Generate Patient Education Material</label>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="validateInput()">🔍 Validate & Process</button>
+            </div>
+        </div>
+
+        <!-- Screen 3: Validation Success -->
+        <div id="validation-success" class="screen">
+            <div class="card">
+                <h2 class="card-title">Privacy Validation</h2>
+                
+                <div class="validation-result success">
+                    <div class="validation-icon">✅</div>
+                    <h3>Validation Complete</h3>
+                    <p><strong>Status:</strong> PASSED</p>
+                    <p><strong>Risk Level:</strong> NONE</p>
+                    <p><strong>Identifiers Detected:</strong> 0</p>
+                    <br>
+                    <p>✓ No real patient identifiers found</p>
+                    <p>✓ Safe to process</p>
+                </div>
+
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="btn btn-primary" onclick="showScreen('results')">Continue to Processing →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 4: Validation Failed -->
+        <div id="validation-failed" class="screen">
+            <div class="card">
+                <h2 class="card-title">Privacy Validation</h2>
+                
+                <div class="validation-result error">
+                    <div class="validation-icon">❌</div>
+                    <h3>Validation Failed</h3>
+                    <p><strong>Status:</strong> REJECTED</p>
+                    <p><strong>Risk Level:</strong> HIGH</p>
+                    <p><strong>Identifiers Detected:</strong> 7</p>
+                    <br>
+                    <p style="text-align: left; max-width: 400px; margin: 0 auto;">
+                        <strong>⚠️ Real patient identifiers detected:</strong><br>
+                        • Name: Dr. John Smith<br>
+                        • SSN: 123-45-6789<br>
+                        • MRN: 98765432<br>
+                        • DOB: 03/15/1968<br>
+                        • Phone: 555-123-4567<br>
+                        • 2 additional identifiers
+                    </p>
+                    <br>
+                    <p><strong>⛔ This system only processes synthetic data.</strong><br>Processing cannot continue.</p>
+                </div>
+
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="btn btn-secondary" onclick="showScreen('input')">← Back to Input</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 5: Results -->
+        <div id="results" class="screen">
+            <button class="btn btn-secondary" onclick="showScreen('dashboard')" style="margin-bottom: 20px;">← Back to Dashboard</button>
+
+            <div class="card">
+                <h2 class="card-title">Processing Results</h2>
+                <p style="color: #6b7280; margin-bottom: 20px;">Request ID: a1b2c3d4-e5f6-7890-abcd-ef1234567890</p>
+
+                <div style="background: #fef3c7; padding: 16px; border-radius: 6px; margin-bottom: 20px;">
+                    <strong>Overall Confidence Score: 87%</strong> 
+                    <span class="badge badge-warning">⚠️ 2 items require review</span>
+                </div>
+
+                <!-- Tabs -->
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab('summary')">📝 Summary</button>
+                    <button class="tab" onclick="showTab('terminology')">🔍 Terminology</button>
+                </div>
+
+                <!-- Summary Tab -->
+                <div id="tab-summary" class="tab-content active">
+                    <div class="result-section">
+                        <p>58-year-old patient with essential hypertension presents for routine follow-up. Blood pressure well-controlled on current regimen of Lisinopril 10mg and Hydrochlorothiazide 25mg daily. Current BP: 128/82 mmHg, HR: 72 bpm.</p>
+                        
+                        <h4 style="margin-top: 16px;">Critical Information Preserved:</h4>
+                        <ul>
+                            <li>Medications: Lisinopril, Hydrochlorothiazide</li>
+                            <li>Vital Signs: BP 128/82, HR 72</li>
+                            <li>Diagnosis: Essential hypertension</li>
+                        </ul>
+                    </div>
+
+                    <p style="margin-top: 12px;"><strong>Confidence:</strong> 92% | <strong>Processing Time:</strong> 3.2s</p>
+                    
+                    <div class="flagged-item">
+                        ⚠️ Flagged: Ambiguous medication dosage timing
+                    </div>
+                </div>
+
+                <!-- Terminology Tab -->
+                <div id="tab-terminology" class="tab-content">
+                    <div class="result-section">
+                        <h4>Extracted Terms (8)</h4>
+                        <ul>
+                            <li>Hypertension → ICD-10: I10 (95% confidence)</li>
+                            <li>Lisinopril → SNOMED: 386873009 (98% confidence)</li>
+                            <li>Hydrochlorothiazide → SNOMED: 387525002 (98% confidence)</li>
+                            <li>Blood pressure → LOINC: 85354-9 (90% confidence)</li>
+                        </ul>
+                    </div>
+
+                    <div class="flagged-item">
+                        ⚠️ 1 term flagged for manual review
+                    </div>
+                </div>
+
+                <div style="background: #fef3c7; padding: 12px; border-radius: 6px; margin-top: 20px;">
+                    ⚠️ This output requires professional review and validation
+                </div>
+
+                <div style="margin-top: 20px; display: flex; gap: 12px;">
+                    <button class="btn btn-success">✓ Approve & Export</button>
+                    <button class="btn btn-secondary">✏️ Edit</button>
+                    <button class="btn btn-danger">❌ Reject</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 6: Patient Education -->
+        <div id="education" class="screen">
+            <button class="btn btn-secondary" onclick="showScreen('dashboard')" style="margin-bottom: 20px;">← Back to Dashboard</button>
+
+            <div class="card">
+                <h2 class="card-title">📚 Patient Education Material Generator</h2>
+
+                <div class="form-group">
+                    <label class="form-label">Clinical Information</label>
+                    <textarea rows="5" placeholder="Enter clinical information...">Patient diagnosed with Type 2 Diabetes Mellitus. HbA1c: 7.8%. Started on Metformin 1000mg twice daily. Lifestyle modifications recommended.</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Topic</label>
+                    <input type="text" value="Type 2 Diabetes Management" style="width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px;">
+                </div>
+
+                <button class="btn btn-primary">Generate Patient Material →</button>
+
+                <div class="result-section" style="margin-top: 20px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                        <h3>Generated Material</h3>
+                        <span class="badge badge-success">Reading Level: 7.2</span>
+                    </div>
+
+                    <h4>Understanding Type 2 Diabetes</h4>
+                    
+                    <p><strong>What is Type 2 Diabetes?</strong></p>
+                    <p>Type 2 diabetes is when your body has trouble using sugar (glucose) properly. Think of it like a key that doesn't fit the lock anymore - your body's insulin can't unlock your cells to let sugar in for energy.</p>
+
+                    <p><strong>Key Points:</strong></p>
+                    <ul>
+                        <li>Your blood sugar is higher than normal</li>
+                        <li>You need to take medicine to help control it</li>
+                        <li>Healthy eating and exercise are very important</li>
+                    </ul>
+
+                    <div style="background: #fef3c7; padding: 12px; border-radius: 6px; margin-top: 16px;">
+                        ⚠️ <strong>Important:</strong> This information is for educational purposes only. Always consult your healthcare provider for medical advice.
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px; display: flex; gap: 12px;">
+                    <button class="btn btn-primary">📄 Print</button>
+                    <button class="btn btn-primary">📧 Email to Patient</button>
+                    <button class="btn btn-primary">💾 Save PDF</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showScreen(screenId) {
+            // Hide all screens
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            
+            // Show selected screen
+            document.getElementById(screenId).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function showTab(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update tab content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById('tab-' + tabName).classList.add('active');
+        }
+
+        function validateInput() {
+            const note = document.getElementById('clinicalNote').value;
+            
+            // Simple check for identifiers (demo purposes)
+            const hasIdentifiers = note.toLowerCase().includes('ssn') || 
+                                 note.toLowerCase().includes('john') ||
+                                 note.toLowerCase().includes('123-45');
+            
+            if (hasIdentifiers) {
+                showScreen('validation-failed');
+            } else {
+                showScreen('validation-success');
+            }
+        }
+    </script>
+</body>
+</html>
