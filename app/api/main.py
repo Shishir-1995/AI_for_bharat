@@ -2,6 +2,7 @@
 
 import uuid
 from datetime import datetime
+from typing import List
 from fastapi import FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from config.settings import settings
