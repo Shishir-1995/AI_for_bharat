@@ -110,17 +110,29 @@ Important: This information is for educational purposes only. Always consult you
             </div>
 
             <div className="flex gap-3">
-              <button className="btn btn-primary">
+              <button 
+                onClick={() => window.print()}
+                className="btn btn-primary"
+              >
                 <Printer className="w-4 h-4" />
                 Print
               </button>
-              <button className="btn btn-primary">
-                <Mail className="w-4 h-4" />
-                Email to Patient
-              </button>
-              <button className="btn btn-primary">
+              <button 
+                onClick={() => {
+                  const blob = new Blob([generatedMaterial.content], { type: 'text/plain' })
+                  const url = URL.createObjectURL(blob)
+                  const a = document.createElement('a')
+                  a.href = url
+                  a.download = `patient-education-${topic.replace(/\s+/g, '-').toLowerCase()}.txt`
+                  document.body.appendChild(a)
+                  a.click()
+                  document.body.removeChild(a)
+                  URL.revokeObjectURL(url)
+                }}
+                className="btn btn-primary"
+              >
                 <Download className="w-4 h-4" />
-                Save PDF
+                Download
               </button>
             </div>
           </div>

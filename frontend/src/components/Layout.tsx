@@ -1,6 +1,6 @@
 import { ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Hospital, LogOut, FileText, Search, BookOpen, History } from 'lucide-react'
+import { Activity, LogOut, FileText, Search, BookOpen, History } from 'lucide-react'
 
 interface LayoutProps {
   children: ReactNode
@@ -12,7 +12,7 @@ export default function Layout({ children, user, signOut }: LayoutProps) {
   const location = useLocation()
   
   const navigation = [
-    { name: 'Dashboard', href: '/', icon: Hospital },
+    { name: 'Dashboard', href: '/', icon: Activity },
     { name: 'Process Note', href: '/process', icon: FileText },
     { name: 'Patient Education', href: '/education', icon: BookOpen },
     { name: 'Audit Log', href: '/audit', icon: History },
@@ -27,7 +27,7 @@ export default function Layout({ children, user, signOut }: LayoutProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center gap-3">
-              <Hospital className="w-8 h-8" />
+              <Activity className="w-8 h-8" />
               <h1 className="text-xl font-semibold">Clinical Documentation Assistant</h1>
             </div>
             <div className="flex items-center gap-4">

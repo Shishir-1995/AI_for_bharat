@@ -18,7 +18,7 @@ export default function ProcessNote() {
       setValidationResult(data)
       if (data.is_valid) {
         // Auto-proceed to processing after successful validation
-        setTimeout(() => processMutation.mutate(), 1500)
+        setTimeout(() => handleProcess(), 1500)
       }
     },
   })
@@ -33,7 +33,18 @@ export default function ProcessNote() {
     setValidationResult(null)
     validateMutation.mutate({
       clinical_text: clinicalNote,
-      user_id: 'current-user', // Replace with actual user ID
+      user_id: 'demo_physician',
+    })
+  }
+
+  const handleProcess = () => {
+    processMutation.mutate({
+      clinical_note: clinicalNote,
+      user_id: 'demo_physician',
+      include_summary: includeSummary,
+      include_terminology: includeTerminology,
+      include_education: includeEducation,
+      education_topic: educationTopic || undefined,
     })
   }
 

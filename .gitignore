@@ -26,10 +26,12 @@ wheels/
 # Environment
 .env
 .env.local
+.env.production
 
 # IDE
 .vscode/
 .idea/
+.kiro/
 *.swp
 *.swo
 *~
@@ -39,6 +41,7 @@ wheels/
 .coverage
 htmlcov/
 .hypothesis/
+*.json
 
 # Logs
 *.log
@@ -47,3 +50,35 @@ logs/
 # OS
 .DS_Store
 Thumbs.db
+
+# Node
+*node_modules/
+frontend/dist/
+frontend/build/
+
+# Misc - Development/Testing files not for GitHub
+misc/
+*.pem
+*.key
+*_RESULTS.json
+*_SUMMARY.txt
+*_COMPLETE.txt
+
+# Deployment scripts with sensitive info
+deploy_*.sh
+enable_*.sh
+fix_*.sh
+check_*.sh
+switch_*.sh
+wait_*.sh
+
+# Test scripts
+test_*.py
+demo_*.py
+run_*.py
+run_*.sh
+
+# Temporary files
+*.tmp
+*.bak
+*.swp

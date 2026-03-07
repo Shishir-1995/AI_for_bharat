@@ -1,12 +1,12 @@
 import axios from 'axios'
 import { fetchAuthSession } from 'aws-amplify/auth'
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
+const API_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000'
 
 // Create axios instance
 const api = axios.create({
   baseURL: API_URL,
-  timeout: 30000,
+  timeout: 120000, // 120 seconds for AI processing
   headers: {
     'Content-Type': 'application/json',
   },
